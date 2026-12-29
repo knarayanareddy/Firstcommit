@@ -1,4 +1,7 @@
 name: Database Type Safety Check
+permissions:
+  contents: read
+
 on:
   pull_request:
     branches: [main, develop]
@@ -18,8 +21,10 @@ jobs:
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: 'npm'
@@ -28,7 +33,7 @@ jobs:
       # platform-specific binaries that npm ci refuses to resolve cross-platform.
       - name: Install dependencies
         run: npm install
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
       - run: supabase start --ignore-health-check
       - name: Assert DB is reachable
         run: supabase db query "select 1 as ok;"

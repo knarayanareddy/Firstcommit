@@ -106,8 +106,12 @@ Use a managed Supabase project (no vendor lock-in) and set per-user provider key
 git clone https://github.com/knarayanareddy/Firstcommit.git
 cd Firstcommit
 npm install
-npm run dev            # Vite dev server
+cp .env.example .env   # fill local values; .env files are ignored and never committed
+npm run dev            # Vite dev server (127.0.0.1 by default; set VITE_DEV_HOST to opt in)
 npm run build && npm run typecheck
+npm test               # Vitest
+npm run lint           # ESLint
+npm audit --audit-level=critical
 npm test               # vitest (frontend)  ·  deno test supabase/functions/__tests__/ (edge)
 ```
 

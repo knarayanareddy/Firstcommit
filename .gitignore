@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Local environment files (never commit real values)
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Local scratch output
+tmp/
+reset_log.txt
