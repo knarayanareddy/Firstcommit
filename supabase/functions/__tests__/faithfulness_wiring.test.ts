@@ -10,14 +10,21 @@ import type { EvidenceSpan } from "../ai-task-router/types.ts";
 
 function span(text: string): EvidenceSpan {
   return {
-    span_id: "S1", chunk_ref: "c1", chunk_pk: "c1", stable_chunk_id: "c1",
-    path: "src/x.ts", text, start_line: 1, end_line: 50,
+    span_id: "S1",
+    chunk_ref: "c1",
+    chunk_pk: "c1",
+    stable_chunk_id: "c1",
+    path: "src/x.ts",
+    text,
+    start_line: 1,
+    end_line: 50,
   };
 }
 
 Deno.test("gate OFF (default): cited-but-unfaithful claim is kept", async () => {
   Deno.env.delete("FAITHFULNESS_CHECK");
-  const text = "- the scheduler retries failed jobs every night [SOURCE: src/x.ts:1-5]";
+  const text =
+    "- the scheduler retries failed jobs every night [SOURCE: src/x.ts:1-5]";
   const r = await verifyClaims(text, [span("export const a = 1;")]);
   assertEquals(r.entailment_failures, 0);
   assert(r.verifiedText.includes("scheduler"));
@@ -28,7 +35,8 @@ Deno.test("gate ON (heuristic): unentailed cited claim is stripped", async () =>
   Deno.env.set("FAITHFULNESS_ENGINE", "heuristic");
   Deno.env.set("FAITHFULNESS_THRESHOLD", "0.6");
   try {
-    const text = "- the scheduler retries failed jobs every night [SOURCE: src/x.ts:1-5]";
+    const text =
+      "- the scheduler retries failed jobs every night [SOURCE: src/x.ts:1-5]";
     const r = await verifyClaims(text, [span("export const a = 1;")]);
     assert(r.entailment_failures >= 1, "unentailed claim should be stripped");
     assert(!r.verifiedText.includes("scheduler"));
