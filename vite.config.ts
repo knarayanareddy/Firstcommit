@@ -6,11 +6,15 @@ import { VitePWA } from "vite-plugin-pwa";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
-    host: "::",
+    host: process.env.VITE_DEV_HOST || "127.0.0.1",
     port: 8080,
     hmr: {
       overlay: false,
     },
+  },
+  preview: {
+    host: process.env.VITE_DEV_HOST || "127.0.0.1",
+    port: 8080,
   },
   plugins: [
     react(), 
