@@ -34,10 +34,14 @@ function isCodeGrounded(block: string, spans: EvidenceSpan[]): boolean {
   if (!content) return true;
   for (const span of spans) {
     if (span.text.includes(content)) return true;
-    const contentLines = content.split("\n").map((l) => l.trim()).filter((l) => l.length > 5);
+    const contentLines = content.split("\n").map((l) => l.trim()).filter((l) =>
+      l.length > 5
+    );
     if (contentLines.length === 0) continue;
     let matchedLines = 0;
-    for (const line of contentLines) if (span.text.includes(line)) matchedLines++;
+    for (const line of contentLines) {
+      if (span.text.includes(line)) matchedLines++;
+    }
     if (matchedLines / contentLines.length > 0.8) return true;
   }
   return false;
@@ -100,7 +104,9 @@ export async function verifyClaims(text: string, spans: EvidenceSpan[]) {
       keptCited.push({
         partPos: verifiedParts.length,
         claim: part.replace(/\[SOURCE:[^\]]*\]/g, "").trim(),
-        evidenceTexts: matchedSpans.map((s) => s.text ?? (s as { content?: string }).content ?? ""),
+        evidenceTexts: matchedSpans.map((s) =>
+          s.text ?? (s as { content?: string }).content ?? ""
+        ),
       });
     }
     verifiedParts.push(part);
@@ -111,7 +117,10 @@ export async function verifyClaims(text: string, spans: EvidenceSpan[]) {
   let entailment_failures = 0;
   if (isFaithfulnessEnabled() && keptCited.length > 0) {
     const report = await checkFaithfulness(
-      keptCited.map((k) => ({ claim: k.claim, evidenceTexts: k.evidenceTexts })),
+      keptCited.map((k) => ({
+        claim: k.claim,
+        evidenceTexts: k.evidenceTexts,
+      })),
     );
     faithfulness_score = report.faithfulness_score;
     report.results.forEach((res, i) => {
@@ -173,7 +182,9 @@ export async function verifyGroundedness(
   return {
     verifiedContent: verifiedText,
     score: claims_stripped === 0 ? 1.0 : 0.5,
-    warnings: claims_stripped > 0 ? ["Some unverified claims were removed."] : [],
+    warnings: claims_stripped > 0
+      ? ["Some unverified claims were removed."]
+      : [],
     failedBlocks: [],
   };
 }
